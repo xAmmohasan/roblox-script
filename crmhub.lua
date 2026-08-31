@@ -11,16 +11,33 @@ end
 
 local scriptRunning = true
 
+-- PLAYER ESP
 local espEnabled = false
 
+-- SPEED
 local speedEnabled = false
 local currentSpeed = 50
 
+-- SPIN
 local spinEnabled = false
 local SPIN_SPEED = 35
 local guncelAci = 0
 
+-- DEALER ESP
 local dealerEspEnabled = false
+
+-- ATM ESP
+local atmEspEnabled = false
+
+local greenColor = Color3.fromRGB(46, 204, 113)
+local redColor = Color3.fromRGB(200, 50, 50)
+
+-- ATM MAVİ RENGİ
+local atmBlueColor = Color3.fromRGB(0, 170, 255)
+
+--------------------------------------------------
+-- CHARACTER
+--------------------------------------------------
 
 local character = player.Character or player.CharacterAdded:Wait()
 local hrp = character:WaitForChild("HumanoidRootPart")
@@ -37,6 +54,10 @@ player.CharacterAdded:Connect(function(newCharacter)
 
 end)
 
+--------------------------------------------------
+-- GUI
+--------------------------------------------------
+
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "CRMHub"
 ScreenGui.ResetOnSpawn = false
@@ -44,8 +65,10 @@ ScreenGui.Parent = playerGui
 
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
-MainFrame.Size = UDim2.new(0, 230, 0, 435)
-MainFrame.Position = UDim2.new(0.5, -115, 0.5, -217)
+
+-- ATM ESP eklendiği için aşağı doğru büyütüldü
+MainFrame.Size = UDim2.new(0, 230, 0, 490)
+MainFrame.Position = UDim2.new(0.5, -115, 0.5, -245)
 MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
 MainFrame.BorderSizePixel = 0
 MainFrame.Active = true
@@ -55,6 +78,10 @@ MainFrame.Parent = ScreenGui
 local MainCorner = Instance.new("UICorner")
 MainCorner.CornerRadius = UDim.new(0, 10)
 MainCorner.Parent = MainFrame
+
+--------------------------------------------------
+-- TITLE
+--------------------------------------------------
 
 local Title = Instance.new("TextLabel")
 Title.Size = UDim2.new(1, -45, 0, 35)
@@ -67,11 +94,15 @@ Title.TextSize = 18
 Title.TextXAlignment = Enum.TextXAlignment.Left
 Title.Parent = MainFrame
 
+--------------------------------------------------
+-- CLOSE BUTTON
+--------------------------------------------------
+
 local CloseButton = Instance.new("TextButton")
 CloseButton.Size = UDim2.new(0, 28, 0, 28)
 CloseButton.Position = UDim2.new(1, -33, 0, 4)
 CloseButton.Text = "X"
-CloseButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+CloseButton.BackgroundColor3 = redColor
 CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
 CloseButton.Font = Enum.Font.SourceSansBold
 CloseButton.TextSize = 16
@@ -82,6 +113,10 @@ local CloseCorner = Instance.new("UICorner")
 CloseCorner.CornerRadius = UDim.new(0, 6)
 CloseCorner.Parent = CloseButton
 
+--------------------------------------------------
+-- BUTTON FUNCTION
+--------------------------------------------------
+
 local function createButton(text, position, size)
 
 	local button = Instance.new("TextButton")
@@ -89,7 +124,7 @@ local function createButton(text, position, size)
 	button.Size = size
 	button.Position = position
 	button.Text = text
-	button.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+	button.BackgroundColor3 = redColor
 	button.TextColor3 = Color3.fromRGB(255, 255, 255)
 	button.Font = Enum.Font.SourceSansBold
 	button.TextSize = 14
@@ -103,6 +138,10 @@ local function createButton(text, position, size)
 	return button
 
 end
+
+--------------------------------------------------
+-- PLAYER ESP
+--------------------------------------------------
 
 local ESPButton = createButton(
 	"PLAYER ESP: OFF",
@@ -210,12 +249,12 @@ ESPButton.MouseButton1Click:Connect(function()
 	if espEnabled then
 
 		ESPButton.Text = "PLAYER ESP: ON"
-		ESPButton.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
+		ESPButton.BackgroundColor3 = greenColor
 
 	else
 
 		ESPButton.Text = "PLAYER ESP: OFF"
-		ESPButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+		ESPButton.BackgroundColor3 = redColor
 
 	end
 
@@ -250,6 +289,10 @@ ESPButton.MouseButton1Click:Connect(function()
 
 end)
 
+--------------------------------------------------
+-- SPEED
+--------------------------------------------------
+
 local SpeedButton = createButton(
 	"SPEED: OFF",
 	UDim2.new(0, 15, 0, 95),
@@ -280,12 +323,12 @@ SpeedButton.MouseButton1Click:Connect(function()
 	if speedEnabled then
 
 		SpeedButton.Text = "SPEED: ON"
-		SpeedButton.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
+		SpeedButton.BackgroundColor3 = greenColor
 
 	else
 
 		SpeedButton.Text = "SPEED: OFF"
-		SpeedButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+		SpeedButton.BackgroundColor3 = redColor
 
 	end
 
@@ -306,6 +349,10 @@ SpeedInput.FocusLost:Connect(function()
 	end
 
 end)
+
+--------------------------------------------------
+-- SPIN
+--------------------------------------------------
 
 local SpinButton = createButton(
 	"SPIN: OFF",
@@ -388,12 +435,12 @@ SpinButton.MouseButton1Click:Connect(function()
 	if spinEnabled then
 
 		SpinButton.Text = "SPIN: ON"
-		SpinButton.BackgroundColor3 = Color3.fromRGB(46, 204, 113)
+		SpinButton.BackgroundColor3 = greenColor
 
 	else
 
 		SpinButton.Text = "SPIN: OFF"
-		SpinButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+		SpinButton.BackgroundColor3 = redColor
 
 		if hum then
 			hum.AutoRotate = true
@@ -421,7 +468,9 @@ SpinUpButton.MouseButton1Click:Connect(function()
 
 end)
 
+--------------------------------------------------
 -- DEALER ESP
+--------------------------------------------------
 
 local DealerESPButton = createButton(
 	"DEALER ESP: OFF",
@@ -485,9 +534,7 @@ end
 local function updateDealerESP()
 
 	for _, npc in ipairs(getDealers()) do
-
 		applyDealerESP(npc)
-
 	end
 
 end
@@ -520,7 +567,7 @@ DealerESPButton.MouseButton1Click:Connect(function()
 	else
 
 		DealerESPButton.Text = "DEALER ESP: OFF"
-		DealerESPButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+		DealerESPButton.BackgroundColor3 = redColor
 
 	end
 
@@ -528,12 +575,122 @@ DealerESPButton.MouseButton1Click:Connect(function()
 
 end)
 
+--------------------------------------------------
+-- ATM ESP - MAVİ
+--------------------------------------------------
+
+local ATMESPButton = createButton(
+	"ATM ESP: OFF",
+	UDim2.new(0, 15, 0, 400),
+	UDim2.new(1, -30, 0, 40)
+)
+
+local function applyATMESP(atm)
+
+	if not atm or not atm:IsA("Model") then
+		return
+	end
+
+	if atm.Name ~= "ATM" then
+		return
+	end
+
+	local highlight = atm:FindFirstChild("AtmHighlight")
+
+	if not highlight then
+
+		highlight = Instance.new("Highlight")
+		highlight.Name = "AtmHighlight"
+		highlight.Parent = atm
+
+		-- MAVİ ESP
+		highlight.FillColor = atmBlueColor
+		highlight.FillTransparency = 0.5
+
+		highlight.OutlineColor = atmBlueColor
+		highlight.OutlineTransparency = 0
+
+		highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+
+	end
+
+	highlight.Enabled = atmEspEnabled
+
+end
+
+local function getATMs()
+
+	local atms = {}
+
+	for _, obj in ipairs(Workspace:GetDescendants()) do
+
+		if obj:IsA("Model") and obj.Name == "ATM" then
+			table.insert(atms, obj)
+		end
+
+	end
+
+	return atms
+
+end
+
+local function updateATMESP()
+
+	for _, atm in ipairs(getATMs()) do
+		applyATMESP(atm)
+	end
+
+end
+
+Workspace.DescendantAdded:Connect(function(descendant)
+
+	if not scriptRunning then
+		return
+	end
+
+	if descendant:IsA("Model") and descendant.Name == "ATM" then
+
+		task.wait(0.5)
+
+		applyATMESP(descendant)
+
+	end
+
+end)
+
+ATMESPButton.MouseButton1Click:Connect(function()
+
+	atmEspEnabled = not atmEspEnabled
+
+	if atmEspEnabled then
+
+		ATMESPButton.Text = "ATM ESP: ON"
+
+		-- BUTON DA MAVİ
+		ATMESPButton.BackgroundColor3 = atmBlueColor
+
+	else
+
+		ATMESPButton.Text = "ATM ESP: OFF"
+		ATMESPButton.BackgroundColor3 = redColor
+
+	end
+
+	updateATMESP()
+
+end)
+
+--------------------------------------------------
+-- HEARTBEAT
+--------------------------------------------------
+
 RunService.Heartbeat:Connect(function(deltaTime)
 
 	if not scriptRunning then
 		return
 	end
 
+	-- SPEED
 	if speedEnabled and character and hrp and humanoid then
 
 		if humanoid.Health > 0 then
@@ -556,6 +713,7 @@ RunService.Heartbeat:Connect(function(deltaTime)
 
 	end
 
+	-- SPIN
 	if spinEnabled and character then
 
 		local rootPart =
@@ -583,6 +741,10 @@ RunService.Heartbeat:Connect(function(deltaTime)
 	end
 
 end)
+
+--------------------------------------------------
+-- PLAYER ESP TEMİZLE
+--------------------------------------------------
 
 local function removeAllESP()
 
@@ -617,6 +779,10 @@ local function removeAllESP()
 
 end
 
+--------------------------------------------------
+-- DEALER ESP TEMİZLE
+--------------------------------------------------
+
 local function removeAllDealerESP()
 
 	for _, obj in ipairs(Workspace:GetDescendants()) do
@@ -629,6 +795,26 @@ local function removeAllDealerESP()
 
 end
 
+--------------------------------------------------
+-- ATM ESP TEMİZLE
+--------------------------------------------------
+
+local function removeAllATMESP()
+
+	for _, obj in ipairs(Workspace:GetDescendants()) do
+
+		if obj.Name == "AtmHighlight" then
+			obj:Destroy()
+		end
+
+	end
+
+end
+
+--------------------------------------------------
+-- CLOSE
+--------------------------------------------------
+
 CloseButton.MouseButton1Click:Connect(function()
 
 	scriptRunning = false
@@ -637,9 +823,11 @@ CloseButton.MouseButton1Click:Connect(function()
 	speedEnabled = false
 	spinEnabled = false
 	dealerEspEnabled = false
+	atmEspEnabled = false
 
 	removeAllESP()
 	removeAllDealerESP()
+	removeAllATMESP()
 
 	if humanoid then
 		humanoid.AutoRotate = true
