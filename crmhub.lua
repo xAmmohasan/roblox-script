@@ -66,7 +66,6 @@ ScreenGui.Parent = playerGui
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
 
--- ATM ESP eklendiği için aşağı doğru büyütüldü
 MainFrame.Size = UDim2.new(0, 230, 0, 490)
 MainFrame.Position = UDim2.new(0.5, -115, 0.5, -245)
 MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
@@ -666,8 +665,8 @@ ATMESPButton.MouseButton1Click:Connect(function()
 
 		ATMESPButton.Text = "ATM ESP: ON"
 
-		-- BUTON DA MAVİ
-		ATMESPButton.BackgroundColor3 = atmBlueColor
+		-- BUTON YEŞİL
+		ATMESPButton.BackgroundColor3 = greenColor
 
 	else
 
