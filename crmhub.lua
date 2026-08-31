@@ -1,5 +1,6 @@
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -18,6 +19,8 @@ local currentSpeed = 50
 local spinEnabled = false
 local SPIN_SPEED = 35
 local guncelAci = 0
+
+local dealerEspEnabled = false
 
 local character = player.Character or player.CharacterAdded:Wait()
 local hrp = character:WaitForChild("HumanoidRootPart")
@@ -41,8 +44,8 @@ ScreenGui.Parent = playerGui
 
 local MainFrame = Instance.new("Frame")
 MainFrame.Name = "MainFrame"
-MainFrame.Size = UDim2.new(0, 230, 0, 385)
-MainFrame.Position = UDim2.new(0.5, -115, 0.5, -192)
+MainFrame.Size = UDim2.new(0, 230, 0, 435)
+MainFrame.Position = UDim2.new(0.5, -115, 0.5, -217)
 MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
 MainFrame.BorderSizePixel = 0
 MainFrame.Active = true
@@ -418,6 +421,113 @@ SpinUpButton.MouseButton1Click:Connect(function()
 
 end)
 
+-- DEALER ESP
+
+local DealerESPButton = createButton(
+	"DEALER ESP: OFF",
+	UDim2.new(0, 15, 0, 350),
+	UDim2.new(1, -30, 0, 40)
+)
+
+local dealerGreenColor = Color3.fromRGB(46, 204, 113)
+
+local function applyDealerESP(npc)
+
+	if not npc or not npc:IsA("Model") then
+		return
+	end
+
+	if not (npc.Name:find("Dealer") or npc.Name:find("Seller")) then
+		return
+	end
+
+	local highlight = npc:FindFirstChild("DealerHighlight")
+
+	if not highlight then
+
+		highlight = Instance.new("Highlight")
+		highlight.Name = "DealerHighlight"
+		highlight.Parent = npc
+
+		highlight.FillColor = dealerGreenColor
+		highlight.FillTransparency = 0.5
+
+		highlight.OutlineColor = dealerGreenColor
+		highlight.OutlineTransparency = 0
+
+		highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+
+	end
+
+	highlight.Enabled = dealerEspEnabled
+
+end
+
+local function getDealers()
+
+	local dealers = {}
+
+	for _, obj in ipairs(Workspace:GetDescendants()) do
+
+		if obj:IsA("Model") and
+			(obj.Name:find("Dealer") or obj.Name:find("Seller")) then
+
+			table.insert(dealers, obj)
+
+		end
+
+	end
+
+	return dealers
+
+end
+
+local function updateDealerESP()
+
+	for _, npc in ipairs(getDealers()) do
+
+		applyDealerESP(npc)
+
+	end
+
+end
+
+Workspace.DescendantAdded:Connect(function(descendant)
+
+	if not scriptRunning then
+		return
+	end
+
+	if descendant:IsA("Model") and
+		(descendant.Name:find("Dealer") or descendant.Name:find("Seller")) then
+
+		task.wait(0.5)
+		applyDealerESP(descendant)
+
+	end
+
+end)
+
+DealerESPButton.MouseButton1Click:Connect(function()
+
+	dealerEspEnabled = not dealerEspEnabled
+
+	if dealerEspEnabled then
+
+		DealerESPButton.Text = "DEALER ESP: ON"
+		DealerESPButton.BackgroundColor3 = dealerGreenColor
+
+	else
+
+		DealerESPButton.Text = "DEALER ESP: OFF"
+		DealerESPButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+
+	end
+
+	updateDealerESP()
+
+end)
+
 RunService.Heartbeat:Connect(function(deltaTime)
 
 	if not scriptRunning then
@@ -507,6 +617,18 @@ local function removeAllESP()
 
 end
 
+local function removeAllDealerESP()
+
+	for _, obj in ipairs(Workspace:GetDescendants()) do
+
+		if obj.Name == "DealerHighlight" then
+			obj:Destroy()
+		end
+
+	end
+
+end
+
 CloseButton.MouseButton1Click:Connect(function()
 
 	scriptRunning = false
@@ -514,8 +636,10 @@ CloseButton.MouseButton1Click:Connect(function()
 	espEnabled = false
 	speedEnabled = false
 	spinEnabled = false
+	dealerEspEnabled = false
 
 	removeAllESP()
+	removeAllDealerESP()
 
 	if humanoid then
 		humanoid.AutoRotate = true
